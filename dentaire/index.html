@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clinique Dentaire El Mansour | Témara - عيادة المنصور لطب الأسنان</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
         :root {
             --navy-deep: #0B192C;
@@ -20,80 +22,839 @@
             --font-ar: 'Tajawal', sans-serif;
             --font-title: 'Cinzel', serif;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s ease; }
-        body { font-family: var(--font-fr); background-color: var(--white-soft); color: var(--text-dark); overflow-x: hidden; }
-        body.rtl { font-family: var(--font-ar); direction: rtl; text-align: right; }
 
-        header { background-color: var(--navy-deep); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.2); border-bottom: 2px solid var(--gold-primary); }
-        .navbar { display: flex; justify-content: space-between; align-items: center; max-width: 1280px; margin: 0 auto; padding: 15px 25px; }
-        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .logo i { font-size: 2rem; color: var(--gold-primary); }
-        .logo-text h1 { color: var(--white-pure); font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; font-family: var(--font-title); }
-        .logo-text span { color: var(--gold-primary); font-size: 0.8rem; display: block; }
-        .nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
-        .nav-links a { color: var(--white-pure); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
-        .nav-links a:hover { color: var(--gold-primary); }
-        .lang-switch { background: transparent; border: 1px solid var(--gold-primary); color: var(--gold-primary); padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; }
-        .lang-switch:hover { background: var(--gold-primary); color: var(--navy-deep); }
-        .btn-whatsapp-head { background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
 
-        .hero { margin-top: 80px; background: linear-gradient(rgba(11, 25, 44, 0.85), rgba(11, 25, 44, 0.9)), url('https://unsplash.com') center/cover no-repeat; min-height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white-pure); padding: 40px 20px; }
-        .hero-content { max-width: 900px; }
-        .hero-badge { display: inline-block; background: rgba(212, 175, 55, 0.15); border: 1px solid var(--gold-primary); color: var(--gold-primary); padding: 8px 20px; border-radius: 30px; font-size: 0.9rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
-        .hero h2 { font-size: 3rem; line-height: 1.2; margin-bottom: 20px; font-weight: 700; }
-        .hero p { font-size: 1.2rem; color: #E5E7EB; margin-bottom: 35px; line-height: 1.6; }
-        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-        .btn-gold { background: var(--gold-primary); color: var(--navy-deep); padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-        .btn-gold:hover { background: #f1c40f; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4); }
-        .btn-outline { border: 2px solid var(--white-pure); color: var(--white-pure); padding: 14px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; }
-        .btn-outline:hover { background: var(--white-pure); color: var(--navy-deep); }
+        body {
+            font-family: var(--font-fr);
+            background-color: var(--white-soft);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
 
-        .services { padding: 80px 25px; max-width: 1280px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: 60px; }
-        .section-header h3 { font-size: 2.3rem; color: var(--navy-deep); margin-bottom: 10px; }
-        .section-header .divider { width: 80px; height: 4px; background: var(--gold-primary); margin: 0 auto; border-radius: 2px; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .service-card { background: var(--white-pure); padding: 35px 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(212, 175, 55, 0.2); text-align: center; position: relative; overflow: hidden; }
-        .service-card:hover { transform: translateY(-10px); border-color: var(--gold-primary); box-shadow: 0 15px 35px rgba(11, 25, 44, 0.12); }
-        .service-card i { font-size: 2.8rem; color: var(--gold-primary); margin-bottom: 20px; }
-        .service-card h4 { font-size: 1.3rem; color: var(--navy-deep); margin-bottom: 12px; }
-        .service-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+        body.rtl {
+            font-family: var(--font-ar);
+            direction: rtl;
+            text-align: right;
+        }
 
-        .location-section { background: var(--navy-deep); color: var(--white-pure); padding: 80px 25px; }
-        .location-container { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-        .location-info h3 { font-size: 2.2rem; color: var(--gold-primary); margin-bottom: 20px; }
-        .info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
-        .info-item i { font-size: 1.4rem; color: var(--gold-primary); margin-top: 5px; }
-        .map-frame { width: 100%; height: 380px; border-radius: 15px; border: 3px solid var(--gold-primary); overflow: hidden; }
+        /* Header & Navbar */
+        header {
+            background-color: var(--navy-deep);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 2px solid var(--gold-primary);
+        }
 
-        .ai-chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 2000; }
-        body.rtl .ai-chat-widget { right: auto; left: 30px; }
-        .chat-toggle-btn { width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, var(--navy-deep), var(--navy-light)); border: 2px solid var(--gold-primary); color: var(--gold-primary); font-size: 1.8rem; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; position: relative; }
-        .chat-toggle-btn::after { content: ''; position: absolute; width: 12px; height: 12px; background: #10B981; border-radius: 50%; top: 2px; right: 2px; border: 2px solid var(--navy-deep); }
-        .chat-box { display: none; position: absolute; bottom: 80px; right: 0; width: 350px; height: 460px; background: var(--white-pure); border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.25); border: 2px solid var(--gold-primary); flex-direction: column; overflow: hidden; }
-        body.rtl .chat-box { right: auto; left: 0; }
-        .chat-header { background: var(--navy-deep); color: var(--white-pure); padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--gold-primary); }
-        .chat-header-title { display: flex; align-items: center; gap: 10px; }
-        .chat-header-title h5 { font-size: 1rem; color: var(--gold-primary); }
-        .chat-header-title span { font-size: 0.75rem; color: #9CA3AF; }
-        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #F9FAFB; }
-        .msg { max-width: 82%; padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; }
-        .msg.bot { background: var(--navy-deep); color: var(--white-pure); align-self: flex-start; border-bottom-left-radius: 2px; }
-        .msg.user { background: var(--gold-primary); color: var(--navy-deep); font-weight: 600; align-self: flex-end; border-bottom-right-radius: 2px; }
-        .chat-input-area { display: flex; padding: 10px; background: var(--white-pure); border-top: 1px solid #E5E7EB; gap: 8px; }
-        .chat-input-area input { flex: 1; border: 1px solid #D1D5DB; padding: 10px 14px; border-radius: 20px; outline: none; font-size: 0.9rem; }
-        .chat-input-area button { background: var(--navy-deep); color: var(--gold-primary); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 15px 25px;
+        }
 
-        footer { background: #050C1A; color: var(--white-pure); padding: 50px 25px 20px; border-top: 3px solid var(--gold-primary); }
-        .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
-        .footer-col h4 { color: var(--gold-primary); font-size: 1.2rem; margin-bottom: 20px; }
-        .footer-col p, .footer-col li { color: #9CA3AF; font-size: 0.9rem; margin-bottom: 10px; list-style: none; }
-        .social-links { display: flex; gap: 15px; margin-top: 15px; }
-        .social-links a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid var(--gold-primary); color: var(--gold-primary); display: flex; align-items: center; justify-content: center; text-decoration: none; }
-        .social-links a:hover { background: var(--gold-primary); color: var(--navy-deep); }
-        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.85rem; color: #6B7280; }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--gold-primary);
+        }
+
+        .logo-text h1 {
+            color: var(--white-pure);
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: var(--font-title);
+        }
+
+        .logo-text span {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white-pure);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .lang-switch {
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover {
+            background: var(--gold-primary);
+            color: var(--navy-deep);
+        }
+
+        .btn-whatsapp-head {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(rgba(11, 25, 44, 0.85), rgba(11, 25, 44, 0.9)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white-pure);
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #E5E7EB;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: var(--gold-primary);
+            color: var(--navy-deep);
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-gold:hover {
+            background: #f1c40f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white-pure);
+            color: var(--white-pure);
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-outline:hover {
+            background: var(--white-pure);
+            color: var(--navy-deep);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 25px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h3 {
+            font-size: 2.3rem;
+            color: var(--navy-deep);
+            margin-bottom: 10px;
+        }
+
+        .section-header .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--gold-primary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white-pure);
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 35px rgba(11, 25, 44, 0.12);
+        }
+
+        .service-card i {
+            font-size: 2.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h4 {
+            font-size: 1.3rem;
+            color: var(--navy-deep);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Map & Location Section */
+        .location-section {
+            background: var(--navy-deep);
+            color: var(--white-pure);
+            padding: 80px 25px;
+        }
+
+        .location-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item i {
+            font-size: 1.4rem;
+            color: var(--gold-primary);
+            margin-top: 5px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 380px;
+            border-radius: 15px;
+            border: 3px solid var(--gold-primary);
+            overflow: hidden;
+        }
+
+        /* Interactive AI Chat Assistant */
+        .ai-chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        body.rtl .ai-chat-widget {
+            right: auto;
+            left: 30px;
+        }
+
+        .chat-toggle-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy-deep), var(--navy-light));
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .chat-toggle-btn::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #10B981;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+            border: 2px solid var(--navy-deep);
+        }
+
+        .chat-box {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 360px;
+            height: 480px;
+            background: var(--white-pure);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            border: 2px solid var(--gold-primary);
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        body.rtl .chat-box {
+            right: auto;
+            left: 0;
+        }
+
+        .chat-header {
+            background: var(--navy-deep);
+            color: var(--white-pure);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gold-primary);
+        }
+
+        .chat-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header-title h5 {
+            font-size: 1rem;
+            color: var(--gold-primary);
+        }
+
+        .chat-header-title span {
+            font-size: 0.75rem;
+            color: #9CA3AF;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #F9FAFB;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .msg.bot {
+            background: var(--navy-deep);
+            color: var(--white-pure);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .msg.user {
+            background: var(--gold-primary);
+            color: var(--navy-deep);
+            font-weight: 600;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            background: var(--white-pure);
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            border: 1px solid #D1D5DB;
+            padding: 10px 14px;
+            border-radius: 20px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chat-input-area button {
+            background: var(--navy-deep);
+            color: var(--gold-primary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #050C1A;
+            color: var(--white-pure);
+            padding: 50px 25px 20px;
+            border-top: 3px solid var(--gold-primary);
+        }
+
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p, .footer-col li {
+            color: #9CA3AF;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold-primary);
+            color: var(--navy-deep);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.85rem;
+            color: #6B7280;
+        }
 
         @media (max-width: 768px) {
             .navbar { flex-direction: column; gap: 15px; }
             .location-container { grid-template-columns: 1fr; }
             .hero h2 { font-size: 2rem; }
+            .chat-box { width: 300px; right: -10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-tooth"></i>
+                <div class="logo-text">
+                    <h1 id="logo-title">EL MANSOUR</h1>
+                    <span id="logo-sub">CLINIQUE DENTAIRE</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services" id="nav-services">Services</a></li>
+                <li><a href="#location" id="nav-location">Localisation</a></li>
+                <li><a href="#contact" id="nav-contact">Contact</a></li>
+                <li><button class="lang-switch" onclick="toggleLanguage()" id="lang-btn">العربية</button></li>
+            </ul>
+            <a href="https://wa.me/212600000000" target="_blank" class="btn-whatsapp-head">
+                <i class="fa-brands fa-whatsapp"></i> <span id="btn-head-wa">Rendez-vous</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge" id="hero-badge">Excellence & Haute Technologie à Témara</span>
+            <h2 id="hero-title">L'Art du Sourire Parfait & Soins Dentaires de Luxe</h2>
+            <p id="hero-desc">Bienvenue à la Clinique Dentaire El Mansour sur l'Avenue Hassan II. Nous combinons l'expertise médicale avancée avec des technologies de pointe pour sublimer votre santé bucco-dentaire.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/212600000000?text=Bonjour,%20je%20souhaite%20réserver%20une%20consultation" class="btn-gold" id="hero-btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> Réserver via WhatsApp
+                </a>
+                <a href="#services" class="btn-outline" id="hero-btn-services">Découvrir nos soins</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h3 id="services-title">Nos Spécialités Médicales</h3>
+            <div class="divider"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-gem"></i>
+                <h4 id="srv1-title">Hollywood Smile</h4>
+                <p id="srv1-desc">Facettes en céramique de haute précision pour un sourire éclatant et naturel.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h4 id="srv2-title">Implantologie Avancée</h4>
+                <p id="srv2-desc">Remplacement de dents manquantes par des implants en titane biocompatible de classe mondiale.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h4 id="srv3-title">Blanchiment Laser</h4>
+                <p id="srv3-desc">Technologie laser de dernière génération pour des dents plus blanches en une seule séance.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-teeth-open"></i>
+                <h4 id="srv4-title">Orthodontie Invisible</h4>
+                <p id="srv4-desc">Aligneurs transparents modernes pour adultes et enfants sans bagues métalliques.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Maps Section -->
+    <section class="location-section" id="location">
+        <div class="location-container">
+            <div class="location-info">
+                <h3 id="loc-title">Notre Emplacement à Témara</h3>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong id="loc-add-title">Adresse:</strong>
+                        <p id="loc-add-text">Avenue Hassan II, Témara, Maroc (Face au centre commercial)</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <strong id="loc-phone-title">Téléphone / WhatsApp:</strong>
+                        <p>+212 6 00 00 00 00</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <strong id="loc-hours-title">Horaires d'ouverture:</strong>
+                        <p id="loc-hours-text">Lundi - Samedi: 09:00 - 20:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-frame">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.638520286888!2d-6.9205!3d33.9186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda76c66c3c5ad27%3A0x6bfae8b15d9b736!2sAv.%20Hassan%20II%2C%20T%C3%A9mara!5e0!3m2!1sfr!2sma!4v1700000000000!5m2!1sfr!2sma" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Interactive Assistant Widget -->
+    <div class="ai-chat-widget">
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <i class="fa-solid fa-robot" style="color: var(--gold-primary);"></i>
+                    <div>
+                        <h5 id="ai-name">Assistant El Mansour AI</h5>
+                        <span id="ai-status">● En ligne / متصل</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-xmark" style="cursor: pointer;" onclick="toggleChat()"></i>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot" id="bot-welcome">
+                    Bonjour ! Je suis l'assistant intelligent de la clinique. Comment puis-je vous aider aujourd'hui ? (Rendez-vous, Tarifs, Localisation).
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Posez votre question..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="chat-toggle-btn" onclick="toggleChat()">
+            <i class="fa-solid fa-comment-medical"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Clinique El Mansour</h4>
+                <p id="foot-desc">Le centre dentaire de référence pour l'esthétique et la chirurgie buccale à Témara.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/212600000000"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 id="foot-quick">Liens Rapides</h4>
+                <li><a href="#services" style="color:#9CA3AF; text-decoration:none;">Soins Dentaires</a></li>
+                <li><a href="#location" style="color:#9CA3AF; text-decoration:none;">Google Maps</a></li>
+                <li><a href="https://wa.me/212600000000" style="color:#9CA3AF; text-decoration:none;">Réservation Directe</a></li>
+            </div>
+            <div class="footer-col">
+                <h4 id="foot-contact">Urgence Dentaire</h4>
+                <p>WhatsApp: +212 6 00 00 00 00</p>
+                <p>Avenue Hassan II, Témara</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 Clinique Dentaire El Mansour - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Script for Dynamic Translations & AI Chat logic -->
+    <script>
+        let currentLang = 'fr';
+
+        const translations = {
+            fr: {
+                logoSub: "CLINIQUE DENTAIRE",
+                navServices: "Services",
+                navLocation: "Localisation",
+                navContact: "Contact",
+                btnHeadWa: "Rendez-vous",
+                heroBadge: "Excellence & Haute Technologie à Témara",
+                heroTitle: "L'Art du Sourire Parfait & Soins Dentaires de Luxe",
+                heroDesc: "Bienvenue à la Clinique Dentaire El Mansour sur l'Avenue Hassan II. Nous combinons l'expertise médicale avancée avec des technologies de pointe pour sublimer votre santé bucco-dentaire.",
+                heroBtnWa: "Réserver via WhatsApp",
+                heroBtnServices: "Découvrir nos soins",
+                servicesTitle: "Nos Spécialités Médicales",
+                srv1Title: "Hollywood Smile",
+                srv1Desc: "Facettes en céramique de haute précision pour un sourire éclatant et naturel.",
+                srv2Title: "Implantologie Avancée",
+                srv2Desc: "Remplacement de dents manquantes par des implants en titane biocompatible.",
+                srv3Title: "Blanchiment Laser",
+                srv3Desc: "Technologie laser de dernière génération pour des dents plus blanches en une séance.",
+                srv4Title: "Orthodontie Invisible",
+                srv4Desc: "Aligneurs transparents modernes pour adultes et enfants.",
+                locTitle: "Notre Emplacement à Témara",
+                locAddTitle: "Adresse:",
+                locAddText: "Avenue Hassan II, Témara, Maroc",
+                locPhoneTitle: "Téléphone / WhatsApp:",
+                locHoursTitle: "Horaires d'ouverture:",
+                locHoursText: "Lundi - Samedi: 09:00 - 20:00",
+                botWelcome: "Bonjour ! Je suis l'assistant intelligent de la clinique. Comment puis-je vous aider aujourd'hui ?",
+                inputPlaceholder: "Posez votre question..."
+            },
+            ar: {
+                logoSub: "عيادة الأسنان الفاخرة",
+                navServices: "الخدمات",
+                navLocation: "الموقع",
+                navContact: "اتصل بنا",
+                btnHeadWa: "حجز موعد",
+                heroBadge: "التميز والتقنية الحديثة في تمارة",
+                heroTitle: "فن الابتسامة المثالية ورعاية الأسنان الفاخرة",
+                heroDesc: "مرحباً بكم في عيادة المنصور لطب الأسنان بشارع الحسن الثاني، تمارة. نجمع بين الخبرة الطبية المتقدمة وأحدث التقنيات لضمان صحة وجمال أسنانكم.",
+                heroBtnWa: "احجز عبر الواتساب",
+                heroBtnServices: "استكشف خدماتنا",
+                servicesTitle: "تخصصاتنا الطبية",
+                srv1Title: "ابتسامة هوليوود",
+                srv1Desc: "عدسات سيراميك عالية الدقة لابتسامة ساحرة وطبيعية.",
+                srv2Title: "زراعة الأسنان المتقدمة",
+                srv2Desc: "استبدال الأسنان المفقودة بأحدث غرسات التيتانيوم الطبية.",
+                srv3Title: "تبييض الأسنان بالليزر",
+                srv3Desc: "تقنية الليزر الحديثة للحصول على أسنان بيضاء في جلسة واحدة.",
+                srv4Title: "تقويم الأسنان الشفاف",
+                srv4Desc: "قوالب شفافة حديثة لتقويم الأسنان بدون أسلاك معدنية.",
+                locTitle: "موقعنا في تمارة",
+                locAddTitle: "العنوان:",
+                locAddText: "شارع الحسن الثاني، تمارة، المغرب",
+                locPhoneTitle: "الهاتف / الواتساب:",
+                locHoursTitle: "أوقات العمل:",
+                locHoursText: "الإثنين - السبت: 09:00 - 20:00",
+                botWelcome: "مرحباً بك! أنا المساعد الذكي لعيادة المنصور. كيف يمكنني مساعدتك اليوم؟ (المواعيد، الأسعار، العنوان)",
+                inputPlaceholder: "اكتب سؤالك هنا..."
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.body.classList.toggle('rtl', currentLang === 'ar');
+            document.getElementById('lang-btn').innerText = currentLang === 'fr' ? 'العربية' : 'Français';
+
+            const t = translations[currentLang];
+            document.getElementById('logo-sub').innerText = t.logoSub;
+            document.getElementById('nav-services').innerText = t.navServices;
+            document.getElementById('nav-location').innerText = t.navLocation;
+            document.getElementById('nav-contact').innerText = t.navContact;
+            document.getElementById('btn-head-wa').innerText = t.btnHeadWa;
+            document.getElementById('hero-badge').innerText = t.heroBadge;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+            document.getElementById('hero-btn-wa').innerHTML = `<i class="fa-brands fa-whatsapp"></i> ${t.heroBtnWa}`;
+            document.getElementById('hero-btn-services').innerText = t.heroBtnServices;
+            document.getElementById('services-title').innerText = t.servicesTitle;
+            document.getElementById('srv1-title').innerText = t.srv1Title;
+            document.getElementById('srv1-desc').innerText = t.srv1Desc;
+            document.getElementById('srv2-title').innerText = t.srv2Title;
+            document.getElementById('srv2-desc').innerText = t.srv2Desc;
+            document.getElementById('srv3-title').innerText = t.srv3Title;
+            document.getElementById('srv3-desc').innerText = t.srv3Desc;
+            document.getElementById('srv4-title').innerText = t.srv4Title;
+            document.getElementById('srv4-desc').innerText = t.srv4Desc;
+            document.getElementById('loc-title').innerText = t.locTitle;
+            document.getElementById('loc-add-title').innerText = t.locAddTitle;
+            document.getElementById('loc-add-text').innerText = t.locAddText;
+            document.getElementById('loc-phone-title').innerText = t.locPhoneTitle;
+            document.getElementById('loc-hours-title').innerText = t.locHoursTitle;
+            document.getElementById('loc-hours-text').innerText = t.locHoursText;
+            document.getElementById('bot-welcome').innerText = t.botWelcome;
+            document.getElementById('chatInput').placeholder = t.inputPlaceholder;
+        }
+
+        function toggleChat() {
+            const chatBox = document.getElementById('chatBox');
+            chatBox.style.display = chatBox.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messages = document.getElementById('chatMessages');
+
+            // User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg user';
+            userMsg.innerText = text;
+            messages.appendChild(userMsg);
+            input.value = '';
+
+            // Auto Response Simulation
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'msg bot';
+
+                const query = text.toLowerCase();
+                if (query.includes('rdv') || query.includes('موعد') || query.includes('حجز') || query.includes('tarif') || query.includes('ثمن')) {
+                    botMsg.innerHTML = currentLang === 'fr' 
+                        ? 'Pour réserver un rendez-vous ou demander les tarifs, cliquez directement ici : <br><a href="https://wa.me/212600000000" style="color:#D4AF37; font-weight:bold;">Contacter sur WhatsApp</a>'
+                        : 'لحجز موعد أو الاستفسار عن الأسعار، يرجى التحدث معنا مباشرة على الواتساب: <br><a href="https://wa.me/212600000000" style="color:#D4AF37; font-weight:bold;">اضغط هنا للتواصل عبر WhatsApp</a>';
+                } else if (query.includes('adresse') || query.includes('lieu') || query.includes('عنوان') || query.includes('موقع')) {
+                    botMsg.innerText = currentLang === 'fr' 
+                        ? 'Nous sommes situés sur Avenue Hassan II, Témara.' 
+                        : 'تقع عيادتنا في شارع الحسن الثاني، تمارة.';
+                } else {
+                    botMsg.innerText = currentLang === 'fr'
+                        ? "Merci pour votre message. Notre équipe médicale vous répondra dans quelques instants via WhatsApp."
+                        : "شكراً لتواصلك. سيقوم فريقنا الطبي بالرد عليك في أقرب وقت عبر الواتساب.";
+                }
+
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }, 700);
+        }
+              </script>
+</body>
+</html>
